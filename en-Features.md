@@ -4,7 +4,7 @@
 
 Overview of all main features of KST4Contest.
 
----
+***
 
 ## Directional Opportunities from Directed Messages
 
@@ -16,11 +16,11 @@ KST4Contest therefore evaluates directed messages between two other stations. Th
 
 Assume that station A sends a directed message to station B:
 
-1. KST4Contest calculates the direction from station A to station B.
-2. This direction is used as the likely antenna direction of station A.
-3. KST4Contest then calculates the direction from station A to the local station.
-4. The angular difference is compared with half of the configured antenna beamwidth.
-5. Station A must also be within the configured maximum QRB.
+1.  KST4Contest calculates the direction from station A to station B.
+2.  This direction is used as the likely antenna direction of station A.
+3.  KST4Contest then calculates the direction from station A to the local station.
+4.  The angular difference is compared with half of the configured antenna beamwidth.
+5.  Station A must also be within the configured maximum QRB.
 
 A configured beamwidth of `70°` therefore produces an assumed corridor of `35°` on either side of the direction from station A to station B.
 
@@ -57,10 +57,10 @@ In plain terms: the green mark is a reasoned indication of a possible opportunit
 
 Configuration:
 
-- [Antenna Beamwidth](en-Configuration#antenna-beamwidth)
-- [Default Maximum QRB](en-Configuration#default-maximum-qrb)
+*   [Antenna Beamwidth](en-Configuration#antenna-beamwidth)
+*   [Default Maximum QRB](en-Configuration#default-maximum-qrb)
 
----
+***
 
 ## Forwarding as a DX Cluster Spot
 
@@ -72,7 +72,7 @@ The five-minute user-list mark and the DX Cluster spot use the same direction ca
 
 Setup, frequency handling and limitations: [Built-in DX Cluster Server](en-DX-Cluster-Server).
 
----
+***
 
 ## QRG Detection
 
@@ -97,9 +97,9 @@ A complete frequency may also be written without a dot or comma. KST4Contest tre
 
 KST4Contest uses the following order:
 
-1. If a suitable complete frequency has been detected for the same sender during the previous 30 minutes, KST4Contest uses its band.
-2. If several current bands are known, the most recently updated plausible band context is used.
-3. If no suitable station context exists, KST4Contest uses the band selected under **Fallback band for relative QRG detection**.
+1.  If a suitable complete frequency has been detected for the same sender during the previous 30 minutes, KST4Contest uses its band.
+2.  If several current bands are known, the most recently updated plausible band context is used.
+3.  If no suitable station context exists, KST4Contest uses the band selected under **Fallback band for relative QRG detection**.
 
 Example: the global fallback is `144 MHz`. A station first mentions `432.088` and writes `.100` a few minutes later. KST4Contest does not add the global fallback. It uses the more recent station context, producing `432.100 MHz`. If another station without previous band information writes `.100`, the result is `144.100 MHz`.
 
@@ -109,11 +109,11 @@ The fallback band really is the last resort. It is selected from the bands suppo
 
 The most recently detected frequency appears in the user list. Its band context can also affect other functions, including:
 
-- detection of the station's active bands;
-- the chat-member score and priority lists;
-- band-upgrade hints after a log entry;
-- frequency selection for skeds; and
-- a DX Cluster spot generated from a directional opportunity.
+*   detection of the station's active bands;
+*   the chat-member score and priority lists;
+*   band-upgrade hints after a log entry;
+*   frequency selection for skeds; and
+*   a DX Cluster spot generated from a directional opportunity.
 
 If the QRG first appears in the same message which triggers a directional opportunity, it is processed before the direction and spot checks. The resulting spot can therefore already use the frequency from that message.
 
@@ -123,15 +123,15 @@ Configuration and supported fallback bands: [Fallback Band for Relative QRG Dete
 
 Use in a logger bandmap: [Built-in DX Cluster Server](en-DX-Cluster-Server).
 
----
+***
 
 ## Worked Callsigns, New Bands and New Grid Squares
 
 KST4Contest distinguishes between three pieces of information which may look similar during a contest but answer different questions:
 
-1. Has this callsign been worked before?
-2. Has this callsign been worked on a particular band?
-3. Has the four-character Maidenhead grid square already been worked, possibly with a different station?
+1.  Has this callsign been worked before?
+2.  Has this callsign been worked on a particular band?
+3.  Has the four-character Maidenhead grid square already been worked, possibly with a different station?
 
 This distinction matters. A callsign already worked on one band may still be useful on another. Conversely, a new callsign may be located in a grid square which is already in the log.
 
@@ -139,9 +139,9 @@ This distinction matters. A callsign already worked on one band may still be use
 
 [Log Synchronisation](en-Log-Sync) imports new QSOs from the logging application. The amount of information available depends on the interface being used:
 
-- The file-based Simplelogfile interpreter reads the selected text file once per minute using a fixed callsign pattern. Matches are normalised to the base callsign and set only the global Worked status for all active variants.
-- The QSO UDP interfaces and the Win-Test network listener can also provide the band.
-- If the log packet contains a valid locator, KST4Contest additionally stores the worked four-character grid square for that band.
+*   The file-based Simplelogfile interpreter reads the selected text file once per minute using a fixed callsign pattern. Matches are normalised to the base callsign and set only the global Worked status for all active variants.
+*   The QSO UDP interfaces and the Win-Test network listener can also provide the band.
+*   If the log packet contains a valid locator, KST4Contest additionally stores the worked four-character grid square for that band.
 
 Missing information is not guessed. A QSO without a locator does not create a worked-grid record, and a Simplelogfile match does not create a band-specific Worked mark.
 
@@ -165,11 +165,11 @@ The `o` is an independent overlay and can therefore be combined with the other c
 
 KST4Contest displays `a` or `B+` only if it can derive an open band opportunity. The calculation combines:
 
-1. the bands enabled for the local station,
-2. QRGs detected for the remote station during the previous 30 minutes,
-3. explicit band designators in the remote station's name field,
-4. stored per-band Worked marks, and
-5. manually assigned NOT-QRV marks.
+1.  the bands enabled for the local station,
+2.  QRGs detected for the remote station during the previous 30 minutes,
+3.  explicit band designators in the remote station's name field,
+4.  stored per-band Worked marks, and
+5.  manually assigned NOT-QRV marks.
 
 Active chat entries with the same normalised callsign are evaluated together. This is particularly relevant when the station appears in several chat categories or with different visible callsign variants. An explicit band designator in the name field remains useful while the corresponding chat entry is active. A band derived from a detected QRG expires after 30 minutes.
 
@@ -194,9 +194,9 @@ The **wkdany** subcolumn combines the global callsign and grid-square status:
 
 If a station reports that it is not QRV on a particular band, mark this in the selected station's **Further Info** panel:
 
-1. Select the station in the user list.
-2. Enable the relevant band under **Not QRV**.
-3. Use **tag not qrv all** only if the station should not be requested on any supported band.
+1.  Select the station in the user list.
+2.  Enable the relevant band under **Not QRV**.
+3.  Use **tag not qrv all** only if the station should not be requested on any supported band.
 
 The individual NOT-QRV controls are shown for the bands enabled at the local station. **tag not qrv all**, however, marks every supported band, including bands which are not currently visible in the user interface. The state is stored per band under the normalised callsign and propagated to its active chat variants.
 
@@ -220,29 +220,29 @@ Shows only stations in the user list that are located in a specific direction. T
 
 Useful: While calling CQ in a specific direction, only show stations in that direction.
 
----
+***
 
 ## Distance Filter
 
-Hide stations beyond a maximum distance. The **"Show only QRB [km] <="** button is a toggle.
+Hide stations beyond a maximum distance. The **"Show only QRB \[km] <="** button is a toggle.
 
----
+***
 
 ## Filters for Worked Status, New Bands and New Grid Squares
 
 The filters above the user list use the same information as the Worked columns:
 
-- **wkd** hides callsigns which have been worked on at least one band.
-- The individual band buttons hide a station if the callsign has already been worked on that band or has manually been marked NOT QRV there.
-- **New bands** shows only stations for which at least one locally enabled and unworked band is known. It evaluates recent QRG detections and band designators in the name field; NOT-QRV takes precedence.
-- **Only new grids** shows only stations whose four-character grid square has not been worked on any band. Stations without a valid locator do not pass this filter.
-- **Grid color** does not filter the list. When enabled, it gives the QRA cell of an already worked grid square a slightly darker background. New grid squares retain the normal table colour.
+*   **wkd** hides callsigns which have been worked on at least one band.
+*   The individual band buttons hide a station if the callsign has already been worked on that band or has manually been marked NOT QRV there.
+*   **New bands** shows only stations for which at least one locally enabled and unworked band is known. It evaluates recent QRG detections and band designators in the name field; NOT-QRV takes precedence.
+*   **Only new grids** shows only stations whose four-character grid square has not been worked on any band. Stations without a valid locator do not pass this filter.
+*   **Grid color** does not filter the list. When enabled, it gives the QRA cell of an already worked grid square a slightly darker background. New grid squares retain the normal table colour.
 
 Several active filters are applied together. A station remains visible only if it satisfies every selected condition. The filters react immediately to new log entries and changed NOT-QRV marks.
 
 Operation and layout of the filter bar: [User Interface – Filters](en-User-Interface#filters-and-reachability-controls).
 
----
+***
 
 ## Coloured PM Rows (from v1.25)
 
@@ -264,15 +264,13 @@ Messages sent by the local station retain their separate highlight and do not us
 
 *(Idea by IU3OAR, Gianluca Costantino – thank you!)*
 
----
+***
 
 ## PM Catching (from v1.1)
 
 Some users accidentally post direct messages publicly, e.g.:
 
-```
-(DM5M) pse ur qrg
-```
+    (DM5M) pse ur qrg
 
 KST4Contest searches the text of every message not sent by the local station for the configured local login callsign without distinguishing upper- and lower-case letters. A match also appears in the **private messages table**. This applies to public messages addressed to `ALL` and to directed messages between other chat participants.
 
@@ -286,7 +284,7 @@ Selecting an incoming row in the PM table prepares a reply to its sender. For an
 
 Caught rows use the normal PM-table age display. They do not trigger the simple PM sound, CW callsign output or phonetic callsign output. The same applies to messages shown additionally through QSO Monitoring.
 
----
+***
 
 ## Automatic Replies to Private Messages (from v1.25)
 
@@ -306,14 +304,13 @@ In plain terms: the function cannot prevent indiscriminate sked requests. It pre
 
 Configuration, recognised QRG requests and category handling: [Configuration – Messagehandling Settings](en-Configuration#messagehandling-settings-from-v125).
 
----
-
+***
 
 ## Multi-Channel Login (from v1.26)
 
 KST4Contest signs in to ON4KST once with one local login callsign and password. One locator is shared by the entire TCP session. A second chat category (e.g. 144 MHz and 432 MHz) is added through Single Sign-on within the same session. Both categories are monitored in parallel, while the visible category-specific name field, message context, QRG and beacon remain separate for each category.
 
----
+***
 
 ## Dark Mode (from v1.26)
 
@@ -321,7 +318,7 @@ Each operator profile sets its startup colour scheme on the **GUI** tab under **
 
 The green private-message age scale remains available in both designs. Text colour, normal table colour and the separate highlight for locally sent messages follow the selected built-in design.
 
----
+***
 
 ## Own Colours (from v1.50)
 
@@ -408,19 +405,19 @@ Changing `-fx-base` there also changes the window surface: KST4Contest derives i
 base, exactly as JavaFX did. To keep the two apart, name `-fx-background` explicitly — or set
 them in the tab above, where the two roles always stay independent.
 
----
+***
 
 ## Opposite Station Multi-Callsign Login Tagging (from v1.26)
 
 Support for remote stations which are active in the chat under several complete visible callsign variants at the same time (e.g. expedition setups). The complete callsign and chat category remain separate participant identities, while Worked, band and priority data are shared through the base callsign.
 
----
+***
 
 ## QRZ.com and QRZ-CQ Profile Buttons (from v1.24)
 
 For selected stations in the user list, there are direct buttons to open the **QRZ.com profile** and the **QRZ-CQ profile** in the browser.
 
----
+***
 
 ## Skeds and Sked Reminders
 
@@ -430,9 +427,9 @@ A sked is more than a reminder tied to a particular time. During a contest, it m
 
 KST4Contest therefore treats three tasks separately:
 
-1. The sked is stored internally and included in the priority calculation.
-2. The scheduled contact appears in the AP and sked timeline.
-3. Automatic private reminder messages can optionally be sent before the agreed time.
+1.  The sked is stored internally and included in the priority calculation.
+2.  The scheduled contact appears in the AP and sked timeline.
+3.  Automatic private reminder messages can optionally be sent before the agreed time.
 
 When the Win-Test network listener is enabled, KST4Contest also attempts to hand the sked over to Win-Test. A failed handover neither removes nor prevents the internal sked.
 
@@ -453,9 +450,9 @@ First select the required station in the user list. The sked controls then appea
 
 KST4Contest attempts to preselect a useful band. It checks the following information in this order:
 
-1. a QRG of the selected station which is no more than 30 minutes old and belongs to a locally enabled band,
-2. an unambiguous band designator in the station's name field, and
-3. the first locally enabled band.
+1.  a QRG of the selected station which is no more than 30 minutes old and belongs to a locally enabled band,
+2.  an unambiguous band designator in the station's name field, and
+3.  the first locally enabled band.
 
 Active callsign variants belonging to the same base callsign are evaluated together when looking for recent band information. A manual NOT-QRV mark is taken into account by the automatic selection. The operator can still select another band explicitly when a different arrangement has been made.
 
@@ -502,7 +499,6 @@ Display: [AP and Sked Timeline](#ap-and-sked-timeline)
 
 Win-Test handover: [Log Synchronisation – Win-Test](en-Log-Sync#win-test)
 
-
 ## QSO Sniffer (from v1.31)
 
 During a contest, it may be useful to follow the communication of one particular station. This is not limited to rare stations or DXpeditions. Sked arrangements made by another station in the same team can disappear just as easily in a busy public chat.
@@ -532,9 +528,9 @@ The base callsign is evaluated across both chat categories in the shared ON4KST 
 
 The monitoring view includes:
 
-- directed messages sent by a monitored station;
-- directed messages addressed to a monitored station; and
-- public messages sent by a monitored station to `ALL`.
+*   directed messages sent by a monitored station;
+*   directed messages addressed to a monitored station; and
+*   public messages sent by a monitored station to `ALL`.
 
 A callsign which merely occurs in the message text does not trigger monitoring.
 
@@ -548,15 +544,15 @@ Configuration: [Configuration – Sniffer Settings](en-Configuration#sniffer-set
 
 Complete callsigns and chat-category separation: [Multi-Channel Login](#multi-channel-login-from-v126)
 
----
+***
 
 ## Win-Test Integration
 
 KST4Contest uses a dedicated listener for the native Win-Test network protocol. It provides three separate functions:
 
-- importing new QSOs including band and, where available, locator information,
-- reading the current QRG from Win-Test STATUS packets, and
-- handing internally created skeds over to the Win-Test network as `ADDSKED` packets.
+*   importing new QSOs including band and, where available, locator information,
+*   reading the current QRG from Win-Test STATUS packets, and
+*   handing internally created skeds over to the Win-Test network as `ADDSKED` packets.
 
 The sked handover does not replace a missing QRG with a fixed default frequency. KST4Contest only sends a Win-Test sked when it can determine a QRG which belongs to the selected band. The internal sked, timeline and reminder PMs continue to work independently.
 
@@ -565,7 +561,6 @@ A visible KST suffix such as `-2`, `-70` or `-144` is retained inside KST4Contes
 Setup and data handling: [Log Synchronisation – Win-Test](en-Log-Sync#win-test)
 
 Settings: [Win-Test Network Listener](en-Configuration#win-test-network-listener-from-v131)
-
 
 ## PSTRotator Interface (from v1.31, fully configurable from v1.40)
 
@@ -577,10 +572,10 @@ After selecting a station, the **Further Info** section provides the **Turn ant1
 
 Pressing the button performs the following steps:
 
-1. KST4Contest disables PSTRotator tracking mode.
-2. The QTF of the selected station is transmitted as an integer azimuth.
-3. PSTRotator controls the configured rotor.
-4. The reported position becomes the current QTF in KST4Contest.
+1.  KST4Contest disables PSTRotator tracking mode.
+2.  The QTF of the selected station is transmitted as an integer azimuth.
+3.  PSTRotator controls the configured rotor.
+4.  The reported position becomes the current QTF in KST4Contest.
 
 The button remains visible while PSTRotator integration is disabled. In that case, no rotator command is sent.
 
@@ -602,17 +597,17 @@ Depending on the station setup, it does not necessarily prove that the antenna i
 
 UDP itself provides no delivery acknowledgement. If the displayed QTF does not change, check:
 
-- that **UDP Control** is enabled in PSTRotator;
-- that the host and control port match;
-- that `control port + 1` is available for the position report;
-- that the firewall permits both UDP directions; and
-- that PSTRotator itself displays a plausible rotor position.
+*   that **UDP Control** is enabled in PSTRotator;
+*   that the host and control port match;
+*   that `control port + 1` is available for the position report;
+*   that the firewall permits both UDP directions; and
+*   that PSTRotator itself displays a plausible rotor position.
 
 In plain terms: KST4Contest provides the target and processes the reported position. The mechanical reality remains the responsibility of the rotor – and occasionally a glance outside.
 
 Configuration and port assignment: [Configuration – PSTRotator Settings](en-Configuration#pstrotator-settings-from-v131-fully-configurable-from-v140).
 
----
+***
 
 ## Band Upgrade Hint after a Log Entry
 
@@ -628,7 +623,7 @@ Configuration: [Band Upgrade Hint after a Log Entry](en-Configuration#band-upgra
 
 Worked, NOT-QRV and worked-grid data expire automatically after three days. See [Worked Station Database Settings](en-Configuration#worked-station-database-settings) for the lifetime and manual reset behaviour.
 
----
+***
 
 ## Priority Score and Priority List (from v1.40)
 
@@ -648,11 +643,11 @@ Before applying the weighted factors, KST4Contest checks whether a known band op
 
 The calculation uses:
 
-1. the bands enabled in the local station settings,
-2. QRGs detected for the remote station during the previous 30 minutes,
-3. explicit band designators in the name fields of its active chat entries,
-4. stored per-band Worked marks, and
-5. manually assigned NOT-QRV marks.
+1.  the bands enabled in the local station settings,
+2.  QRGs detected for the remote station during the previous 30 minutes,
+3.  explicit band designators in the name fields of its active chat entries,
+4.  stored per-band Worked marks, and
+5.  manually assigned NOT-QRV marks.
 
 NOT QRV takes precedence over automatically detected frequencies and band designators.
 
@@ -707,9 +702,9 @@ A delay of a few seconds between an event and the visible new order is therefore
 
 The user interface displays the score in three places:
 
-- the numerically sortable **Score** column in the user list,
-- the **Further Info** section for the selected station, and
-- the compact list of the two highest-ranked candidates, with a separate window containing up to 15 candidates.
+*   the numerically sortable **Score** column in the user list,
+*   the **Further Info** section for the selected station, and
+*   the compact list of the two highest-ranked candidates, with a separate window containing up to 15 candidates.
 
 Operation: [Priority List in the User Interface](en-User-Interface#priority-list).
 
@@ -719,12 +714,12 @@ The numerical value is neither a success probability nor a signal prediction. A 
 
 Among other things, the calculation does not know:
 
-- the actual antenna direction of the remote station,
-- its current operating situation,
-- local interference,
-- short-term propagation changes,
-- terrain obstruction outside the connected assessment functions, or
-- whether a station which is active in the chat is currently sitting at the radio.
+*   the actual antenna direction of the remote station,
+*   its current operating situation,
+*   local interference,
+*   short-term propagation changes,
+*   terrain obstruction outside the connected assessment functions, or
+*   whether a station which is active in the chat is currently sitting at the radio.
 
 Known input data may also be outdated or ambiguous. A detected frequency, for example, proves only that the QRG recently appeared in connection with that station.
 
@@ -732,20 +727,20 @@ In practical terms, the score does not replace the operator’s decision. It pre
 
 Related settings:
 
-- [Active Bands](en-Configuration#active-bands)
-- [Antenna Beamwidth](en-Configuration#antenna-beamwidth)
-- [Default Maximum QRB](en-Configuration#default-maximum-qrb)
-- [AirScout Settings](en-Configuration#airscout-settings)
-- [Band Upgrade Hint and Priority Boost](en-Configuration#band-upgrade-hint-after-a-log-entry)
+*   [Active Bands](en-Configuration#active-bands)
+*   [Antenna Beamwidth](en-Configuration#antenna-beamwidth)
+*   [Default Maximum QRB](en-Configuration#default-maximum-qrb)
+*   [AirScout Settings](en-Configuration#airscout-settings)
+*   [Band Upgrade Hint and Priority Boost](en-Configuration#band-upgrade-hint-after-a-log-entry)
 
----
+***
 
 ## AP and Sked Timeline
 
 The timeline combines upcoming aircraft-scatter opportunities and stored skeds for the next 30 minutes. It therefore answers two different questions in the same place:
 
-- When is an interesting AP opportunity expected?
-- Which previously agreed sked is approaching independently of that opportunity?
+*   When is an interesting AP opportunity expected?
+*   Which previously agreed sked is approaching independently of that opportunity?
 
 Events further in the future appear on the right. As time passes, they move left towards the current time.
 
@@ -774,9 +769,9 @@ Skeds appear as diamonds in the lower lane. Their labels use the complete KST ca
 
 A sked tooltip shows at least:
 
-- the complete KST callsign,
-- the agreed band, and
-- the QTF towards the remote station.
+*   the complete KST callsign,
+*   the agreed band, and
+*   the QTF towards the remote station.
 
 Where suitable AirScout data is available, the tooltip also includes current AP reachability and the next calculated AP opportunity.
 
@@ -787,8 +782,6 @@ When the QTF of an event is clearly outside the current antenna direction, its m
 This visual effect changes neither the sked nor the Priority Score. It is simply a quick way of identifying candidates which fit the current antenna direction.
 
 The timeline is a preview. AirScout data can change, and a stored sked guarantees neither a clear frequency nor an actual propagation path.
-
-
 
 ## Interval Beacon
 
@@ -804,13 +797,11 @@ Disable the beacon while searching the band or changing QRG frequently. An autom
 
 Configuration, timer behaviour and available variables: [Configuration – Beacon Settings](en-Configuration#beacon-settings).
 
----
-
+***
 
 ## Simplelogfile
 
-The Simplelogfile interpreter reads callsigns from a selected text file once per minute. If the file is missing, KST4Contest creates it and displays a non-blocking notice with its path and the initial setup and contest checks. Details: [Log Synchronisation](en-Log-Sync#method-1-universal-file-based-callsign-interpreter-simplelogfile).
----
+## The Simplelogfile interpreter reads callsigns from a selected text file once per minute. If the file is missing, KST4Contest creates it and displays a non-blocking notice with its path and the initial setup and contest checks. Details: [Log Synchronisation](en-Log-Sync#method-1-universal-file-based-callsign-interpreter-simplelogfile).
 
 ## Global Message Views
 
@@ -832,12 +823,12 @@ KST4Contest therefore provides three global message tabs below the main user lis
 
 The DX cluster table shows cluster messages received through the ON4KST connection. Depending on the information contained in the source message, the table displays:
 
-- the time,
-- the reporting station and its locator,
-- the reported station and its locator,
-- the QRG,
-- the message text, and
-- the global Worked state of the reported station.
+*   the time,
+*   the reporting station and its locator,
+*   the reported station and its locator,
+*   the QRG,
+*   the message text, and
+*   the global Worked state of the reported station.
 
 An empty locator or another empty field does not necessarily indicate a processing error. The corresponding information may simply be absent from the source message.
 
@@ -887,7 +878,7 @@ The additional window is useful when these message streams should remain visible
 
 When a table cell cannot display its complete message, moving the mouse over the cell shows the full text in a tooltip. Web links beginning with `http://`, `https://` or `www.` can be opened in the system browser.
 
----
+***
 
 ## Station Map and Path Analysis (from v1.41)
 
@@ -936,14 +927,14 @@ The terrain resolution and the sampling distance are not the same thing. On a lo
 
 The profile combines:
 
-- terrain elevation,
-- the geometrical line between both antennas,
-- Earth-curvature correction using an effective Earth-radius factor of `k = 4/3`,
-- the radio and terrain horizons,
-- the first Fresnel zone,
-- minimum Fresnel clearance,
-- detected Fresnel-zone intrusion, and
-- a rough knife-edge diffraction estimate for relevant obstructions.
+*   terrain elevation,
+*   the geometrical line between both antennas,
+*   Earth-curvature correction using an effective Earth-radius factor of `k = 4/3`,
+*   the radio and terrain horizons,
+*   the first Fresnel zone,
+*   minimum Fresnel clearance,
+*   detected Fresnel-zone intrusion, and
+*   a rough knife-edge diffraction estimate for relevant obstructions.
 
 The configured **Own antenna height AGL** is added to the terrain elevation at the local station. For the remote station, KST4Contest currently assumes an antenna height of 10 metres above the local terrain.
 
@@ -961,11 +952,11 @@ This matters particularly on the microwave bands. The Fresnel zone becomes small
 
 The link-budget estimate uses:
 
-- the configured local and remote transmit powers,
-- the configured antenna gains,
-- estimated feeder losses,
-- free-space path loss, and
-- a rough additional loss derived from the terrain obstruction.
+*   the configured local and remote transmit powers,
+*   the configured antenna gains,
+*   estimated feeder losses,
+*   free-space path loss, and
+*   a rough additional loss derived from the terrain obstruction.
 
 Antenna gains must be entered in dBi. Values specified in dBd must first be converted.
 
@@ -989,12 +980,12 @@ Configuration of antenna height, power and gain is described under [Path Analysi
 
 The path analysis is an engineering estimate. Among other things, it does not know:
 
-- the actual antenna height and station setup of the remote operator,
-- vegetation, buildings and other clutter which is not represented in the elevation data,
-- the current refractivity profile of the atmosphere,
-- ducting, scattering or reflection conditions,
-- local interference or receiver performance, or
-- whether a detected QRG is still in use.
+*   the actual antenna height and station setup of the remote operator,
+*   vegetation, buildings and other clutter which is not represented in the elevation data,
+*   the current refractivity profile of the atmosphere,
+*   ducting, scattering or reflection conditions,
+*   local interference or receiver performance, or
+*   whether a detected QRG is still in use.
 
 The **Mechanisms** indication lists propagation mechanisms which may be consistent with the calculated geometry. It does not prove that one of them is currently available.
 
@@ -1004,7 +995,7 @@ OpenStreetMap tiles and the active elevation provider require an Internet connec
 
 In plain terms: the analysis helps to identify plausible paths, obvious obstructions and incorrect assumptions. It does not replace propagation experience or a real signal.
 
---- 
+***
 
 ## Bounded Message Stores (from v1.41)
 
@@ -1029,10 +1020,10 @@ KST4Contest therefore removes old entries in batches instead of modifying the en
 
 The following views are filtered representations of the same global chat-message list:
 
-- **Public messages**,
-- the private-message table,
-- the messages in the **Further Info** panel, and
-- **QSO of the other**.
+*   **Public messages**,
+*   the private-message table,
+*   the messages in the **Further Info** panel, and
+*   **QSO of the other**.
 
 These tables do not each retain another 30,000 messages. When an old chat message is removed from the shared store, it disappears from all views based on that store at the same time.
 
@@ -1046,7 +1037,7 @@ Both message stores exist in memory only. They are written neither to the intern
 
 After restarting KST4Contest, the tables begin with empty lists and are rebuilt exclusively from newly received messages. These views are working tools for the current session, not a permanent chat archive.
 
----
+***
 
 ## Screen-Aware Main Window Sizing (from v1.41)
 
@@ -1058,8 +1049,8 @@ KST4Contest therefore checks the stored size against the usable area of the prim
 
 If the stored values are valid, KST4Contest initially uses the last saved height and width. If no usable values are available, the following default size is used:
 
-- 1,234 pixels wide and
-- 768 pixels high.
+*   1,234 pixels wide and
+*   768 pixels high.
 
 KST4Contest does not use the complete screen resolution as the available area. It uses the usable bounds the operating system reports for the primary screen. Taskbars, docks and similar operating-system areas are already excluded from these bounds.
 
@@ -1069,8 +1060,8 @@ The window is then opened at that size. A window manager may override it — a t
 
 This catches two different cases:
 
-1. The stored content area is larger than the current screen.
-2. The content area fits, but the complete native window still extends beyond the visible area because of its borders or position.
+1.  The stored content area is larger than the current screen.
+2.  The content area fits, but the complete native window still extends beyond the visible area because of its borders or position.
 
 ### What happens to the layout?
 
@@ -1086,7 +1077,7 @@ The automatic size restriction currently applies to the main window only. The se
 
 In plain terms: the protection mainly prevents the central main window from becoming unusable after moving to a smaller display. It is not a complete window-position manager for a changing multi-monitor setup.
 
----
+***
 
 ## Interface Language (from v1.50)
 
@@ -1110,13 +1101,13 @@ same way as every other setting, with **Save settings**.
 
 Three kinds of text stay as they are, in every language:
 
-- **Anything that goes to the ON4KST server.** Protocol frames and chat commands such as
-  `/CQ` or `/AWAY` would break the connection or not be understood if they were translated.
-- **Anything that goes to other radio amateurs.** Your beacon texts, auto answers, snippets
-  and shortcuts stay exactly as you entered them. They live in your profile's stored
-  configuration; translating them would alter existing profiles.
-- **Amateur radio shorthand in the interface.** QRA, QRG, QTF, QRB, Tropo, LOC, wkd, NOT QRV,
-  LOS, Fresnel, Sked — these are international and read the same either way.
+*   **Anything that goes to the ON4KST server.** Protocol frames and chat commands such as
+    `/CQ` or `/AWAY` would break the connection or not be understood if they were translated.
+*   **Anything that goes to other radio amateurs.** Your beacon texts, auto answers, snippets
+    and shortcuts stay exactly as you entered them. They live in your profile's stored
+    configuration; translating them would alter existing profiles.
+*   **Amateur radio shorthand in the interface.** QRA, QRG, QTF, QRB, Tropo, LOC, wkd, NOT QRV,
+    LOS, Fresnel, Sked — these are international and read the same either way.
 
 Three tests guard this, and they check the output rather than the text files: the protocol
 frames are built under three locales and compared, every configuration default is compared by
